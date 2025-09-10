@@ -1,0 +1,54 @@
+@model Produto
+@{
+    ViewData["Title"] = "Detalhes do Produto";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <h2>Detalhes do Produto</h2>
+        
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">@Model.Nome</h5>
+                
+                <div class="row">
+                    <div class="col-sm-3"><strong>ID:</strong></div>
+                    <div class="col-sm-9">@Model.Id</div>
+                </div>
+                
+                <div class="row mt-2">
+                    <div class="col-sm-3"><strong>Preço:</strong></div>
+                    <div class="col-sm-9">@Model.Preco.ToString("C")</div>
+                </div>
+                
+                <div class="row mt-2">
+                    <div class="col-sm-3"><strong>Categoria:</strong></div>
+                    <div class="col-sm-9">@Model.Categoria</div>
+                </div>
+                
+                <div class="row mt-2">
+                    <div class="col-sm-3"><strong>Em Estoque:</strong></div>
+                    <div class="col-sm-9">
+                        @if (Model.EmEstoque)
+                        {
+                            <span class="badge bg-success">Sim</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Não</span>
+                        }
+                    </div>
+                </div>
+                
+                <div class="row mt-2">
+                    <div class="col-sm-3"><strong>Data de Cadastro:</strong></div>
+                    <div class="col-sm-9">@Model.DataCadastro.ToString("dd/MM/yyyy HH:mm")</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-3">
+            <a href="@Url.Action("Index")" class="btn btn-secondary">Voltar à Lista</a>
+        </div>
+    </div>
+</div>

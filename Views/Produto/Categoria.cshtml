@@ -1,0 +1,59 @@
+@model List<Produto>
+@{
+    ViewData["Title"] = "Produtos por Categoria";
+    var categoria = ViewBag.Categoria as string;
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <h2>Produtos da Categoria: @categoria</h2>
+        
+        <div class="mb-3">
+            <a href="@Url.Action("Index")" class="btn btn-secondary">Ver Todos os Produtos</a>
+        </div>
+
+        @if (Model.Any())
+        {
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Preço</th>
+                        <th>Em Estoque</th>
+                        <th>Data Cadastro</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var produto in Model)
+                    {
+                        <tr>
+                            <td>@produto.Nome</td>
+                            <td>@produto.Preco.ToString("C")</td>
+                            <td>
+                                @if (produto.EmEstoque)
+                                {
+                                    <span class="badge bg-success">Sim</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Não</span>
+                                }
+                            </td>
+                            <td>@produto.DataCadastro.ToString("dd/MM/yyyy")</td>
+                            <td>
+                                <a href="@Url.Action("Detalhes", new { id = produto.Id })" class="btn btn-sm btn-outline-primary">Ver Detalhes</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                <strong>Nenhum produto encontrado na categoria "@categoria".</strong>
+            </div>
+        }
+    </div>
+</div>

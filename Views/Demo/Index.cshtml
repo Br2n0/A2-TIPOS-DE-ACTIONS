@@ -1,0 +1,47 @@
+@model List<TiposActions.Models.DemoModel>
+@{
+    ViewData["Title"] = "Demonstração de Actions";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<h3>1. ViewResult - Lista de itens</h3>
+<table class="table">
+    <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Descrição</th>
+        <th>Ações</th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Id</td>
+            <td>@item.Nome</td>
+            <td>@item.Descricao</td>
+            <td><a href="@Url.Action("Detalhes", new { id = item.Id })">Ver Detalhes</a></td>
+        </tr>
+    }
+</table>
+
+<hr />
+
+<h3>2. JsonResult - Dados em JSON</h3>
+<button onclick="obterJson()">Obter JSON</button>
+<div id="resultado" style="margin-top: 10px;"></div>
+
+<hr />
+
+<h3>3. FileResult - Download de arquivos</h3>
+<a href="@Url.Action("BaixarCsv")" class="btn btn-primary">Baixar CSV</a>
+<a href="@Url.Action("BaixarTxt")" class="btn btn-secondary">Baixar TXT</a>
+
+<script>
+    function obterJson() {
+        fetch('@Url.Action("ObterDadosJson")')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('resultado').innerHTML = '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+            });
+    }
+</script>

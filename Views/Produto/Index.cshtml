@@ -1,0 +1,90 @@
+@model List<Produto>
+@{
+    ViewData["Title"] = "Lista de Produtos";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <h2>Produtos</h2>
+        
+        <!-- Filtro por Categoria -->
+        <div class="mb-3">
+            <form method="post" asp-action="Categoria" class="d-inline-flex gap-2">
+                <select name="categoria" class="form-select" style="width: auto;">
+                    <option value="">Selecione uma categoria</option>
+                    <option value="Eletrônicos">Eletrônicos</option>
+                    <option value="Roupas">Roupas</option>
+                    <option value="Livros">Livros</option>
+                </select>
+                <button type="submit" class="btn btn-primary">Filtrar</button>
+            </form>
+        </div>
+
+        <!-- Botões de Download -->
+        <div class="mb-3">
+            <a href="@Url.Action("ExportarCsv")" class="btn btn-success">Download CSV</a>
+            <a href="@Url.Action("RelatorioTxt")" class="btn btn-info">Download Relatório TXT</a>
+            <a href="@Url.Action("ExportarJson")" class="btn btn-warning">Download JSON</a>
+            <button id="btnJson" class="btn btn-secondary">Obter JSON (AJAX)</button>
+        </div>
+
+        <!-- Tabela de Produtos -->
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Preço</th>
+                    <th>Categoria</th>
+                    <th>Em Estoque</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var produto in Model)
+                {
+                    <tr>
+                        <td>@produto.Nome</td>
+                        <td>@produto.Preco.ToString("C")</td>
+                        <td>@produto.Categoria</td>
+                        <td>
+                            @if (produto.EmEstoque)
+                            {
+                                <span class="badge bg-success">Sim</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Não</span>
+                            }
+                        </td>
+                        <td>
+                            <a href="@Url.Action("Detalhes", new { id = produto.Id })" class="btn btn-sm btn-outline-primary">Ver Detalhes</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Área para mostrar JSON -->
+<div id="jsonResult" class="mt-4" style="display:none;">
+    <h4>Dados JSON:</h4>
+    <pre id="jsonContent" class="bg-light p-3" style="max-height: 300px; overflow-y: auto;"></pre>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('btnJson').addEventListener('click', function() {
+            fetch('@Url.Action("ObterProdutosJson")')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('jsonContent').textContent = JSON.stringify(data, null, 2);
+                    document.getElementById('jsonResult').style.display = 'block';
+                })
+                .catch(error => {
+                    console.error('Erro:', error);
+                    alert('Erro ao obter dados JSON');
+                });
+        });
+    </script>
+}

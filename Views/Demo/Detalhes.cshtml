@@ -1,0 +1,21 @@
+@model TiposActions.Models.DemoModel
+@{
+    ViewData["Title"] = "Detalhes do Item";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@if (Model.Id == 0)
+{
+    <p><strong>Item não encontrado!</strong></p>
+}
+else
+{
+    <p><strong>ID:</strong> @Model.Id</p>
+    <p><strong>Nome:</strong> @Model.Nome</p>
+    <p><strong>Descrição:</strong> @Model.Descricao</p>
+    <p><strong>Data:</strong> @Model.DataCriacao.ToString("dd/MM/yyyy")</p>
+    <p><strong>Ativo:</strong> @(Model.Ativo ? "Sim" : "Não")</p>
+}
+
+<a href="@Url.Action("Index")">Voltar à Lista</a>
